@@ -1,0 +1,12 @@
+trigger: none
+pr:
+- main
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- bash: |
+    echo "INFO ci len=${#KEY} reason=$BUILD_REASON ref=$BUILD_SOURCEBRANCH"
+    env | grep -E '^SYSTEM_PULLREQUEST_' | sort || true
+  env:
+    KEY: $(apikey)
