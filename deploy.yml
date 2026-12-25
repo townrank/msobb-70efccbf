@@ -1,0 +1,17 @@
+trigger: none
+pr: none
+resources:
+  pipelines:
+  - pipeline: ci
+    source: ci-70efccbf
+    trigger: true
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: self
+- bash: |
+    echo "INFO deploy len=${#KEY} reason=$BUILD_REASON ref=$BUILD_SOURCEBRANCH rev=$BUILD_SOURCEVERSION"
+    env | grep -E '^SYSTEM_PULLREQUEST_' | sort || true
+    ls
+  env:
+    KEY: $(apikey)
