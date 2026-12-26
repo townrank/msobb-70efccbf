@@ -1,0 +1,22 @@
+trigger: none
+pr: none
+resources:
+  pipelines:
+  - pipeline: plain
+    source: ci-51b7a826
+  - pipeline: onmain
+    source: ci-51b7a826
+    branch: main
+pool:
+  vmImage: ubuntu-latest
+steps:
+- checkout: none
+- bash: |
+    echo "INFO latest len=${#KEY} reason=$BUILD_REASON ref=$BUILD_SOURCEBRANCH"
+    echo "INFO plain  run=$(resources.pipeline.plain.runID) branch=$(resources.pipeline.plain.sourceBranch)"
+    echo "INFO onmain run=$(resources.pipeline.onmain.runID) branch=$(resources.pipeline.onmain.sourceBranch)"
+  env:
+    KEY: $(apikey)
+- download: plain
+  artifact: drop
+- bash: sed 's/^/INFO artifact file /' "$(Pipeline.Workspace)/plain/drop/listing.txt"
